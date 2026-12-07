@@ -1,7 +1,7 @@
 package net.denlille.bounded_worlds.config;
 
 import net.denlille.bounded_worlds.BoundedWorlds;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.fml.loading.FMLPaths;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

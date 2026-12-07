@@ -27,7 +27,7 @@ import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
-import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -253,13 +253,24 @@ public class StructureScanner {
 
         Structure structure = holder.value();
         StructureManager structureManager = level.structureManager();
+        ChunkGeneratorStructureState structureState = level.getChunkSource().getGeneratorState();
+        List<StructurePlacement> placements = structureState.getPlacementsForStructure(holder);
         int count = 0;
         for (ChunkPos cell : cells) {
             // START_PRESENT: would generate (or already has). CHUNK_LOAD_NEEDED:
             // the chunk was generated before this scan — the start was decided
             // by the same placement logic, so count it without loading the chunk.
-            if (structureManager.checkStructurePresence(cell, structure, false)
-                    != StructureCheckResult.START_NOT_PRESENT) {
+            // Like vanilla generation, any placement owning the cell may produce it.
+            boolean present = false;
+            for (StructurePlacement placement : placements) {
+                if (placement.isStructureChunk(structureState, cell.x, cell.z)
+                        && structureManager.checkStructurePresence(cell, structure, placement, false)
+                        != StructureCheckResult.START_NOT_PRESENT) {
+                    present = true;
+                    break;
+                }
+            }
+            if (present) {
                 usedChunks.add(cell.toLong());
                 count++;
                 if (count >= enough) return count;

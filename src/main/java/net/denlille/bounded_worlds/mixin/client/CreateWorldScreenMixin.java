@@ -35,8 +35,7 @@ public abstract class CreateWorldScreenMixin {
     }
 
     // The tab bar is found among the screen's children instead of shadowing the
-    // private field: the MixinGradle AP fails to emit the field's refmap entry,
-    // which would break the shadow in the obfuscated production runtime.
+    // private field, so the mixin does not depend on the field's name.
     @Unique
     private void boundedWorlds$showWorldTab() {
         for (GuiEventListener child : ((Screen) (Object) this).children()) {

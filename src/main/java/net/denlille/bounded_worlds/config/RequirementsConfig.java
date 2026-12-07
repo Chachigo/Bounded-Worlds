@@ -8,7 +8,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.denlille.bounded_worlds.BoundedWorlds;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.fml.loading.FMLPaths;
 
 import javax.annotation.Nullable;
 import java.nio.file.Files;
@@ -19,15 +19,15 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Loads all biome/structure requirements from config/bounded_worlds-requirements.json —
- * one file for every dimension (vanilla and modded). JSON because ForgeConfigSpec
+ * Loads all biome/structure requirements from config/bounded_worlds/requirements.json —
+ * one file for every dimension (vanilla and modded). JSON because ModConfigSpec
  * cannot express dynamic per-dimension tables or per-structure objects in TOML.
  *
  * {
  *   "config_version": 1,
  *   "dimensions": {
  *     "minecraft:overworld": {
- *       "requiredBiomes": ["minecraft:mushroom_fields", "#forge:is_hot"],
+ *       "requiredBiomes": ["minecraft:mushroom_fields", "#c:is_hot"],
  *       "structures": {
  *         "minecraft:monument": { "min": 1, "max": 1 },
  *         "minecraft:village": 3

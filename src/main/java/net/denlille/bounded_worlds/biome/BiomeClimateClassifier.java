@@ -17,38 +17,38 @@ public class BiomeClimateClassifier {
 
     // Temperature: Forge tags
     private static final TagKey<Biome> IS_HOT = TagKey.create(Registries.BIOME,
-            new ResourceLocation("forge", "is_hot/overworld"));
+            ResourceLocation.fromNamespaceAndPath("c", "is_hot/overworld"));
     private static final TagKey<Biome> IS_COLD = TagKey.create(Registries.BIOME,
-            new ResourceLocation("forge", "is_cold/overworld"));
+            ResourceLocation.fromNamespaceAndPath("c", "is_cold/overworld"));
 
     // Humidity: hardcoded since no Forge tag exists
     private static final Set<ResourceLocation> HUMID_BIOMES = Set.of(
-            new ResourceLocation("minecraft", "swamp"),
-            new ResourceLocation("minecraft", "mangrove_swamp"),
-            new ResourceLocation("minecraft", "jungle"),
-            new ResourceLocation("minecraft", "bamboo_jungle"),
-            new ResourceLocation("minecraft", "sparse_jungle"),
-            new ResourceLocation("minecraft", "mushroom_fields"),
-            new ResourceLocation("minecraft", "lush_caves"),
-            new ResourceLocation("minecraft", "dark_forest"),
-            new ResourceLocation("minecraft", "old_growth_birch_forest"),
-            new ResourceLocation("minecraft", "old_growth_pine_taiga"),
-            new ResourceLocation("minecraft", "old_growth_spruce_taiga"),
-            new ResourceLocation("minecraft", "flower_forest")
+            ResourceLocation.fromNamespaceAndPath("minecraft", "swamp"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "mangrove_swamp"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "jungle"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "bamboo_jungle"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "sparse_jungle"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "mushroom_fields"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "lush_caves"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "dark_forest"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "old_growth_birch_forest"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "old_growth_pine_taiga"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "old_growth_spruce_taiga"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "flower_forest")
     );
 
     private static final Set<ResourceLocation> DRY_BIOMES = Set.of(
-            new ResourceLocation("minecraft", "desert"),
-            new ResourceLocation("minecraft", "badlands"),
-            new ResourceLocation("minecraft", "eroded_badlands"),
-            new ResourceLocation("minecraft", "wooded_badlands"),
-            new ResourceLocation("minecraft", "savanna"),
-            new ResourceLocation("minecraft", "savanna_plateau"),
-            new ResourceLocation("minecraft", "windswept_savanna"),
-            new ResourceLocation("minecraft", "ice_spikes"),
-            new ResourceLocation("minecraft", "snowy_plains"),
-            new ResourceLocation("minecraft", "stony_peaks"),
-            new ResourceLocation("minecraft", "stony_shore")
+            ResourceLocation.fromNamespaceAndPath("minecraft", "desert"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "badlands"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "eroded_badlands"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "wooded_badlands"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "savanna"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "savanna_plateau"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "windswept_savanna"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "ice_spikes"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "snowy_plains"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "stony_peaks"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "stony_shore")
     );
 
     public enum TemperatureCategory {

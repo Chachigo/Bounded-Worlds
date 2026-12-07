@@ -33,7 +33,7 @@ public final class ZonePersistence {
 
     public static final String ZONES_FILE = "bounded_worlds_zones.json";
     private static final int FORMAT_VERSION = 2;
-    private static final ResourceLocation OVERWORLD_ID = new ResourceLocation("minecraft", "overworld");
+    private static final ResourceLocation OVERWORLD_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "overworld");
 
     private ZonePersistence() {}
 

@@ -1,7 +1,7 @@
 package net.denlille.bounded_worlds.config;
 
 import net.denlille.bounded_worlds.biome.BiomeZoneSize;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class ModConfigs {
 
@@ -9,23 +9,23 @@ public class ModConfigs {
     // migrate them before Forge's correction strips unknown keys.
     public static final int TOML_VERSION = 2;
 
-    public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.IntValue CONFIG_VERSION;
-    public static final ForgeConfigSpec.IntValue SMALL_RADIUS;
-    public static final ForgeConfigSpec.IntValue MEDIUM_RADIUS;
-    public static final ForgeConfigSpec.IntValue LARGE_RADIUS;
-    public static final ForgeConfigSpec.EnumValue<WorldSize> DEFAULT_WORLD_SIZE;
-    public static final ForgeConfigSpec.EnumValue<BiomeZoneSize> FORCED_BIOME_SIZE;
-    public static final ForgeConfigSpec.BooleanValue TERRAIN_SHAPING;
-    public static final ForgeConfigSpec.BooleanValue BORDER_BIOME_ENABLED;
-    public static final ForgeConfigSpec.ConfigValue<String> BORDER_BIOME;
-    public static final ForgeConfigSpec.IntValue BORDER_BIOME_WIDTH;
-    public static final ForgeConfigSpec.BooleanValue DIRECTIONAL_ENABLED;
-    public static final ForgeConfigSpec.EnumValue<CompassDirection> HOT_DIRECTION;
-    public static final ForgeConfigSpec.EnumValue<CompassDirection> HUMID_DIRECTION;
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.IntValue CONFIG_VERSION;
+    public static final ModConfigSpec.IntValue SMALL_RADIUS;
+    public static final ModConfigSpec.IntValue MEDIUM_RADIUS;
+    public static final ModConfigSpec.IntValue LARGE_RADIUS;
+    public static final ModConfigSpec.EnumValue<WorldSize> DEFAULT_WORLD_SIZE;
+    public static final ModConfigSpec.EnumValue<BiomeZoneSize> FORCED_BIOME_SIZE;
+    public static final ModConfigSpec.BooleanValue TERRAIN_SHAPING;
+    public static final ModConfigSpec.BooleanValue BORDER_BIOME_ENABLED;
+    public static final ModConfigSpec.ConfigValue<String> BORDER_BIOME;
+    public static final ModConfigSpec.IntValue BORDER_BIOME_WIDTH;
+    public static final ModConfigSpec.BooleanValue DIRECTIONAL_ENABLED;
+    public static final ModConfigSpec.EnumValue<CompassDirection> HOT_DIRECTION;
+    public static final ModConfigSpec.EnumValue<CompassDirection> HUMID_DIRECTION;
 
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
         builder.comment("Bounded Worlds Configuration",
                         "Biome and structure requirements (all dimensions) live in requirements.json next to this file.");

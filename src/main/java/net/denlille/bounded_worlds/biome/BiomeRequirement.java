@@ -35,6 +35,12 @@ public class BiomeRequirement {
 
         if (entry.startsWith("#")) {
             String tagStr = entry.substring(1);
+            // Forge 1.20 tags became the common c: tags on NeoForge 1.21 (same paths for
+            // is_hot/is_cold/...). ponytail: namespace swap only, renamed paths still miss.
+            if (tagStr.startsWith("forge:")) {
+                tagStr = "c:" + tagStr.substring("forge:".length());
+                BoundedWorlds.LOGGER.warn("[Bounded Worlds] Biome tag {} is a Forge tag, using #{} instead.", entry, tagStr);
+            }
             ResourceLocation tagLocation = ResourceLocation.tryParse(tagStr);
             if (tagLocation == null) {
                 BoundedWorlds.LOGGER.warn("[Bounded Worlds] Invalid biome tag: {}", entry);

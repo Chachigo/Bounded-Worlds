@@ -2,8 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "net.denlille.bounded_worlds.mixin",
-  "refmap": "mixins.bounded_worlds.refmap.json",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BiomeSourceMixin",
     "ChunkGeneratorMixin",
